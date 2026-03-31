@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Flask Mini-Game</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+  </head>
+  <body>
+    <h1>Global Clicker Game</h1>
+    <p>Total Clicks: <span id="count">0</span></p>
+    <button onclick="sendClick()">CLICK ME!</button>
+
+    <script>
+      var socket = io();
+
+      // Listen for updates from the server
+      socket.on("update_count", function (data) {
+        document.getElementById("count").innerHTML = data.clicks;
+      });
+
+      socket.emit("connect");
+
+      // Send a click event to the server
+      function sendClick() {
+        socket.emit("player_click");
+      }
+    </script>
+  </body>
+</html>
