@@ -4,6 +4,7 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+bcrypt = "*"
 flask = "*"
 flask_pymongo = "*"
 flask_socketio = "*"
